@@ -157,6 +157,7 @@ leaves the choice to you.
 | `mh_odds_ratio()` | Mantel-Haenszel OR, Robins-Breslow-Greenland interval |
 | `mh_risk_ratio()` | Mantel-Haenszel RR, Greenland-Robins interval |
 | `homogeneity()` | Breslow-Day test, Tarone corrected |
+| `predictive_value()` | PPV or NPV, with Bayes' theorem and an optional target prevalence |
 | `check_work()` | Locate where a hand calculation diverged |
 | `steps_table()` | Return a derivation as a data frame |
 | `estimate()`, `confint()` | Extract the point estimate and interval |

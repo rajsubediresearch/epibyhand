@@ -7,17 +7,14 @@
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 notes
 
 ## Notes
 
-This is a new release.
+This is an update. It adds one function, `predictive_value()`, and fixes two
+bugs described in NEWS.md.
 
-The spell check flags author surnames (Haenszel, Breslow) and an
-organisation acronym (IARC) in the DESCRIPTION references. All are correct
-as written.
+There are no reverse dependencies.
 
-The package imports only `stats`. Scope is deliberately limited to
-epidemiological measures that can be computed by hand, so that the worked
-derivations the package prints correspond to a calculation a reader can
-reproduce on paper.
+The spell check flags author surnames (Haenszel, Breslow) and an organisation
+acronym (IARC) in the DESCRIPTION references. All are correct as written.
