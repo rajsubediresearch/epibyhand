@@ -1,6 +1,6 @@
 ## Test environments
 
-* Local: Windows 11, R 4.6.1
+* Local: macOS 27 (Apple silicon), R 4.6.1
 * GitHub Actions: ubuntu-latest (R devel, release, oldrel-1), windows-latest
   (R release), macos-latest (R release)
 * win-builder: R-devel
@@ -11,8 +11,13 @@
 
 ## Notes
 
-This is an update. It adds one function, `predictive_value()`, and fixes two
-bugs described in NEWS.md.
+This is an update. It adds renderers that display derivations as typeset
+mathematics in documents (`to_latex()`, `to_markdown()`, and a `knit_print()`
+method), described in NEWS.md. No computation has changed.
+
+knitr remains in Suggests: the `knit_print()` method is registered through
+`S3method(knitr::knit_print, ...)` in the NAMESPACE, so it is only registered
+when knitr is loaded.
 
 There are no reverse dependencies.
 

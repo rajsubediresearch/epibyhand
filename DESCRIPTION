@@ -1,7 +1,7 @@
 Package: epibyhand
 Type: Package
 Title: Worked Derivations for Classical Epidemiological Measures
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: person("Raj", "Subedi", email = "rajsubediresearch@gmail.com",
     role = c("aut", "cre"))
 Description: Computes classical epidemiological measures and returns the
@@ -26,4 +26,4 @@ VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/rajsubediresearch/epibyhand
 BugReports: https://github.com/rajsubediresearch/epibyhand/issues
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1
