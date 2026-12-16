@@ -11,6 +11,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.21808843
     description: Version DOI for v0.1.0
+  - type: doi
+    value: 10.5281/zenodo.25298424
+    description: Version DOI for v0.4.0
 abstract: >-
   Computes classical epidemiological measures and returns the complete worked
   derivation alongside the result: every intermediate quantity, the formula,
