@@ -24,6 +24,21 @@
   estimator and the Greenland-Robins variance, showing each stratum's
   contribution and the crude rate ratio beside the adjusted one.
 
+* `direct_standardize()` applies a population's stratum rates to a standard
+  population's structure, showing the weights, each stratum's contribution
+  and the crude rate beside the standardized one. Given a second population,
+  it reports the comparative mortality figure (the ratio of the two
+  standardized rates) with a log-scale interval. The interval for a
+  standardized rate is the hand-computable normal approximation; the
+  derivation says that the Fay-Feuer gamma interval is preferred.
+
+* `smr()` computes the standardized mortality (or incidence) ratio by
+  indirect standardization, with the exact Poisson interval and, given the
+  standard's crude rate, the indirectly adjusted rate. Observed cases may be
+  given per stratum or as a total.
+
+* No standard populations are built in: the standard is always supplied.
+
 * Rates are shown per `per` units of person-time ("14.64 per 10,000
   person-years") so that small rates stay readable. By default `per` is the
   smallest power of ten that makes the rates at least 1.

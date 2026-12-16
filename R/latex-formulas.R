@@ -128,6 +128,36 @@ latex_formulas <- c(
   "(A/PT1) / (C/PT0)  on the collapsed table" =
     "\\frac{A / PT_1}{C / PT_0} \\quad \\text{on the collapsed table}",
 
+  # ---- direct standardization ---------------------------------------------
+  "N_i / sum(N)" = "\\frac{N_i}{\\sum N}",
+  "rate_i = cases_i / PT_i * per     w_i * rate_i" =
+    paste0("\\text{rate}_i = \\frac{\\text{cases}_i}{PT_i} \\times \\text{per}",
+           " \\qquad w_i \\cdot \\text{rate}_i"),
+  "sum(w_i * rate_i)" = "\\sum_i w_i \\cdot \\text{rate}_i",
+  "sqrt( sum(w_i^2 * rate_i^2 / cases_i) )" =
+    "\\sqrt{\\sum_i \\frac{w_i^2 \\, \\text{rate}_i^2}{\\text{cases}_i}}",
+  "DSR - z * SE" = "DSR - z \\cdot SE",
+  "DSR + z * SE" = "DSR + z \\cdot SE",
+  "sum(cases_i) / sum(PT_i) * per" =
+    "\\frac{\\sum_i \\text{cases}_i}{\\sum_i PT_i} \\times \\text{per}",
+  "DSR1 / DSR2" = "\\frac{DSR_1}{DSR_2}",
+  "sqrt( SE1^2/DSR1^2 + SE2^2/DSR2^2 )" =
+    "\\sqrt{\\frac{SE_1^2}{DSR_1^2} + \\frac{SE_2^2}{DSR_2^2}}",
+  "exp(log(CMF) - z * SE)" = "\\exp\\left(\\log CMF - z \\cdot SE\\right)",
+  "exp(log(CMF) + z * SE)" = "\\exp\\left(\\log CMF + z \\cdot SE\\right)",
+
+  # ---- indirect standardization (SMR) -------------------------------------
+  "PT_i * lambda_i / rate_per" = "\\frac{PT_i \\, \\lambda_i}{\\text{rate per}}",
+  "sum(O_i)" = "\\sum_i O_i",
+  "sum(E_i)" = "\\sum_i E_i",
+  "O / E"    = "\\frac{O}{E}",
+  "chi2(alpha/2, df = 2*O) / (2*E)" =
+    "\\frac{\\chi^2_{\\alpha/2,\\; 2O}}{2E}",
+  "chi2(1 - alpha/2, df = 2*O + 2) / (2*E)" =
+    "\\frac{\\chi^2_{1 - \\alpha/2,\\; 2O + 2}}{2E}",
+  "SMR * crude rate of the standard" =
+    "SMR \\times \\text{crude rate of the standard}",
+
   # ---- screening -----------------------------------------------------------
   "TP / (TP + FN)" = "\\frac{TP}{TP + FN}",
   "TN / (FP + TN)" = "\\frac{TN}{FP + TN}",
@@ -158,5 +188,6 @@ latex_symbols <- c(
   IR1 = "IR_1", IR0 = "IR_0",
   IRR_MH = "IRR_{MH}", IRR_crude = "IRR_{\\text{crude}}",
   cases_L = "\\text{cases}_L", cases_U = "\\text{cases}_U",
-  chi2 = "\\chi^2"
+  chi2 = "\\chi^2",
+  DSR1 = "DSR_1", DSR2 = "DSR_2", lambda_i = "\\lambda_i"
 )
