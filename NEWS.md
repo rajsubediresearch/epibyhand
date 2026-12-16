@@ -43,8 +43,21 @@
   person-years") so that small rates stay readable. By default `per` is the
   smallest power of ten that makes the rates at least 1.
 
+* `ypll()` computes years of potential life lost before an age limit, from
+  individual ages at death or from deaths by age group (at the group
+  midpoints), with the average years lost per premature death and, given a
+  population, the YPLL rate.
+
 * Strata passed to `epi_strata()` as named arguments take their names as
   labels, e.g. `epi_strata(Men = c(10, 20, 5, 40), Women = c(30, 15, 20, 25))`.
+
+## Bug fixes
+
+* `predictive_value()`'s reading note said "really are case" with the default
+  outcome labels. It now reads "really have the outcome" (or "really do not
+  have the outcome"), with a custom label added in parentheses.
+
+## Other changes
 
 * Risk- and odds-based functions, and the Mantel-Haenszel functions for
   counts, now stop with a message naming the rate functions when given

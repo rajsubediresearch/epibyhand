@@ -200,11 +200,7 @@ predictive_value <- function(x, ..., which = c("positive", "negative"),
       "Read as: of everyone this test calls ",
       if (which == "positive") "positive" else "negative", ", ",
       fmt(100 * pv, 1L), "% ",
-      if (which == "positive") {
-        paste0("really are ", tolower(x$outcome[1L]), ".")
-      } else {
-        paste0("really are ", tolower(x$outcome[2L]), ".")
-      }
+      outcome_phrase(x, if (which == "positive") 1L else 2L)
     ),
     paste(
       "Predictive values are not properties of the test. Move the same test to",
@@ -231,4 +227,24 @@ predictive_value <- function(x, ..., which = c("positive", "negative"),
   out$specificity <- spec
   out$prevalence <- prev
   out
+}
+
+#' Describe the true condition in prose
+#'
+#' Pasting the outcome label after "really are" gave "really are case" for
+#' the default labels. The sentence now always names the outcome in words
+#' and appends the user's own label in parentheses, as group_phrase() does
+#' for exposure.
+#'
+#' @param x An `epi2x2`.
+#' @param which `1` for the outcome column, `2` for the no-outcome column.
+#' @return A character string ending in a full stop.
+#' @keywords internal
+#' @noRd
+outcome_phrase <- function(x, which) {
+  default <- c("Case", "Non-case")[which]
+  label <- x$outcome[which]
+  out <- c("really have the outcome", "really do not have the outcome")[which]
+  if (!identical(label, default)) out <- paste0(out, " (", label, ")")
+  paste0(out, ".")
 }

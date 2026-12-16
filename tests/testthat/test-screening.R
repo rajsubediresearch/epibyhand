@@ -77,3 +77,21 @@ test_that("check_work reaches into a screening derivation", {
   expect_true(check_work(d, 0.90, step = "Sens"))
   expect_true(check_work(d, 0.3333))
 })
+
+test_that("the reading note never says 'really are case'", {
+  scr <- epi2x2(90, 180, 10, 1720)
+  pos <- predictive_value(scr)$notes
+  neg <- predictive_value(scr, which = "negative")$notes
+  expect_false(any(grepl("really are", c(pos, neg))))
+  expect_true(any(grepl("really have the outcome.", pos, fixed = TRUE)))
+  expect_true(any(grepl("really do not have the outcome.", neg, fixed = TRUE)))
+})
+
+test_that("custom outcome labels are parenthesised in the reading note", {
+  scr <- epi2x2(90, 180, 10, 1720, outcome = c("Diseased", "Healthy"))
+  expect_true(any(grepl("really have the outcome (Diseased).",
+                        predictive_value(scr)$notes, fixed = TRUE)))
+  expect_true(any(grepl("really do not have the outcome (Healthy).",
+                        predictive_value(scr, which = "negative")$notes,
+                        fixed = TRUE)))
+})

@@ -158,6 +158,16 @@ latex_formulas <- c(
   "SMR * crude rate of the standard" =
     "SMR \\times \\text{crude rate of the standard}",
 
+  # ---- years of potential life lost ---------------------------------------
+  "deaths_i * max(limit - age_i, 0)" =
+    "\\text{deaths}_i \\cdot \\max\\left(\\text{limit} - \\text{age}_i,\\ 0\\right)",
+  "sum(YPLL_i)" = "\\sum_i \\text{YPLL}_i",
+  "sum(deaths_i with age_i < limit)" =
+    "\\sum_{\\text{age}_i < \\text{limit}} \\text{deaths}_i",
+  "YPLL / premature" = "\\frac{\\text{YPLL}}{\\text{premature}}",
+  "YPLL / population * per" =
+    "\\frac{\\text{YPLL}}{\\text{population}} \\times \\text{per}",
+
   # ---- screening -----------------------------------------------------------
   "TP / (TP + FN)" = "\\frac{TP}{TP + FN}",
   "TN / (FP + TN)" = "\\frac{TN}{FP + TN}",
@@ -189,5 +199,6 @@ latex_symbols <- c(
   IRR_MH = "IRR_{MH}", IRR_crude = "IRR_{\\text{crude}}",
   cases_L = "\\text{cases}_L", cases_U = "\\text{cases}_U",
   chi2 = "\\chi^2",
-  DSR1 = "DSR_1", DSR2 = "DSR_2", lambda_i = "\\lambda_i"
+  DSR1 = "DSR_1", DSR2 = "DSR_2", lambda_i = "\\lambda_i",
+  YPLL = "\\text{YPLL}", YPLL_i = "\\text{YPLL}_i"
 )
