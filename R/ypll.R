@@ -35,7 +35,6 @@
 #' @references
 #' Gardner, J. W. and Sanborn, J. S. (1990). Years of potential life lost
 #' (YPLL) -- what does it measure? \emph{Epidemiology}, 1(4), 322-329.
-#' \doi{10.1097/00001648-199007000-00012}
 #'
 #' @examples
 #' # Five deaths, ages known

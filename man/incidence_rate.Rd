@@ -52,5 +52,5 @@ incidence_rate(pt, group = "unexposed")
 }
 \references{
 Garwood, F. (1936). Fiducial limits for the Poisson distribution.
-\emph{Biometrika}, 28(3/4), 437-442. \doi{10.2307/2333958}
+\emph{Biometrika}, 28(3/4), 437-442. \doi{10.1093/biomet/28.3-4.437}
 }

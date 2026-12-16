@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "epibyhand: Worked Derivations for Classical Epidemiological Measures"
-version: 0.3.0
+version: 0.4.0
 doi: 10.5281/zenodo.21808842
 identifiers:
   - type: doi

@@ -11,15 +11,16 @@
 
 ## Notes
 
-This is an update. It adds renderers that display derivations as typeset
-mathematics in documents (`to_latex()`, `to_markdown()`, and a `knit_print()`
-method), described in NEWS.md. No computation has changed.
+This is an update. It adds incidence rates from person-time, the
+Mantel-Haenszel rate ratio, direct and indirect standardization, and years of
+potential life lost, with a second vignette, as described in NEWS.md. Existing
+functions are unchanged apart from a wording fix in one printed note and
+clearer errors when person-time data are passed to functions for counts.
 
-knitr remains in Suggests: the `knit_print()` method is registered through
-`S3method(knitr::knit_print, ...)` in the NAMESPACE, so it is only registered
-when knitr is loaded.
+The package still imports only stats.
 
 There are no reverse dependencies.
 
-The spell check flags author surnames (Haenszel, Breslow) and an organisation
-acronym (IARC) in the DESCRIPTION references. All are correct as written.
+The spell check flags author surnames (Haenszel, Breslow, Garwood) and an
+organisation acronym (IARC) in the DESCRIPTION references. All are correct as
+written.

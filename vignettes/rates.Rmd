@@ -1,0 +1,203 @@
+---
+title: "Rates, person-time and standardization"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Rates, person-time and standardization}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(epibyhand)
+```
+
+A risk needs everyone to be followed for the same length of time. In most
+cohorts they are not: people join late, leave early, or die of something
+else. The denominator then has to be the time each person was actually
+observed, and the measure becomes a rate.
+
+This vignette works one cohort through rates, a stratified rate ratio, and
+both kinds of standardization. All three adjusted analyses arrive at nearly the
+same number, for reasons the derivations make visible.
+
+## The data
+
+In 1951 Doll and Hill asked British doctors about their smoking and then
+followed them. The table below gives the coronary deaths among the men over
+the next ten years, with the person-years at risk, by age and smoking. It is
+the standard example of a stratified rate analysis (Breslow and Day, 1987).
+
+```{r}
+doctors <- epi_strata(
+  "35-44" = epi_persontime( 32, 52407,  2, 18790),
+  "45-54" = epi_persontime(104, 43248, 12, 10673),
+  "55-64" = epi_persontime(206, 28612, 28,  5710),
+  "65-74" = epi_persontime(186, 12663, 28,  2585),
+  "75-84" = epi_persontime(102,  5317, 31,  1462)
+)
+```
+
+`epi_persontime()` takes the cases and person-time among the exposed, then
+the unexposed. There is no "non-case" column: the denominator is time, not
+people. Each table prints its rates:
+
+```{r}
+doctors$tables[["75-84"]]
+```
+
+Rates per person-year are small numbers, which is why every rate in what
+follows is reported per some multiple of person-time.
+
+## The crude rate ratio
+
+Ignore age and add the strata together:
+
+```{r}
+crude <- collapse_strata(doctors)
+rate_ratio(crude)
+```
+
+The multiplier, here per 10,000 person-years, is chosen to make the rates
+readable and cancels from the ratio. The standard error uses only the two
+case counts: person-time is treated as fixed, so all the sampling variation
+is in the counts.
+
+Smokers die of coronary disease at 1.72 times the rate of non-smokers. But the
+two groups are not alike in age. Nearly half the non-smokers' person-time is in
+the youngest stratum, against just over a third of the smokers', so the
+smokers are on average older, and coronary death is far more common at older
+ages. Part of the crude ratio is age.
+
+## Adjusting for age, three ways
+
+### Pooling the stratum rate ratios
+
+```{r}
+mh_rate_ratio(doctors)
+```
+
+Within every age group but the oldest, smokers have the higher rate. The
+Mantel-Haenszel estimate pools the stratum rate ratios with weights that the
+derivation shows. The adjusted rate ratio is 1.42, against a crude 1.72.
+
+### Direct standardization
+
+Direct standardization asks what each group's overall rate would be if both
+had the same age structure. Any standard will do; here it is the combined
+person-time of the whole cohort.
+
+```{r}
+g <- function(f) vapply(doctors$tables, `[[`, numeric(1L), f)
+standard <- g("pt1") + g("pt0")
+
+options(epibyhand.verbose = 1)
+direct_standardize(
+  cases  = g("a"), pt  = g("pt1"),
+  cases2 = g("c"), pt2 = g("pt0"),
+  standard = standard, labels = doctors$labels,
+  groups = c("Smokers", "Non-smokers"), per = 1000
+)
+```
+
+The ratio of the two standardized rates, the comparative mortality figure, is
+1.42 again.
+
+### Indirect standardization
+
+Indirect standardization runs the other way. Take the non-smokers' age-specific
+rates as the standard, apply them to the smokers' own person-time, and count
+how many deaths the smokers would have had at those rates:
+
+```{r}
+smr(cases = g("a"), pt = g("pt1"), standard_rates = g("c") / g("pt0"),
+    labels = doctors$labels)
+```
+
+The smokers had 630 deaths where the non-smokers' rates predict about 444. The
+standardized mortality ratio is 1.42 as well.
+
+```{r, include = FALSE}
+options(epibyhand.verbose = 2)
+```
+
+### Why they agree, and when they would not
+
+The three estimates agree closely, yet the stratum rate ratios do not: they
+fall steadily with age, from about 5.7 in the youngest group to 0.9 in the
+oldest. The methods agree because they happen to weight the strata in similar
+ways, with most of the weight on the middle age groups. They are averaging the
+same uneven set of ratios, not confirming that there is one common ratio.
+
+That decline is itself a finding. A single pooled rate ratio summarizes it
+poorly, and the honest presentation reports the stratum rate ratios, which
+`mh_rate_ratio()` prints in its first step, alongside the pooled one.
+
+The intervals differ more than the estimates. The SMR's interval is the
+narrowest because it treats the standard rates as known exactly, when here
+they are estimated from a fairly small group of non-smokers. When the standard
+comes from national rates based on millions of person-years, that assumption
+is harmless; here it is not.
+
+The comparative mortality figure depends on the standard chosen. Standardize
+to the non-smokers' age structure instead and it moves:
+
+```{r}
+options(epibyhand.verbose = 0)
+direct_standardize(g("a"), g("pt1"), cases2 = g("c"), pt2 = g("pt0"),
+                   standard = g("pt0"))
+```
+
+```{r, include = FALSE}
+options(epibyhand.verbose = 2)
+```
+
+## A single rate
+
+For a single group, `incidence_rate()` gives the rate with the exact Poisson
+interval. It is built from percentiles of the chi-squared distribution with
+whole-number degrees of freedom, which a student can read from a printed
+table:
+
+```{r}
+incidence_rate(doctors$tables[["35-44"]], group = "unexposed")
+```
+
+Two deaths in nearly 19,000 person-years give a rate whose interval spans a
+factor of more than twenty. That is what a count of two can support, and the
+exact interval says so honestly where a normal approximation would not.
+
+## Years of potential life lost
+
+Rates count deaths. Years of potential life lost weights each death by how
+early it came, which shifts attention to causes that kill the young. Here are
+illustrative deaths by age group in a town of 50,000, with each group's
+midpoint standing in for the age at death:
+
+```{r}
+ypll(ages   = c(0.5, 10, 30, 50, 70, 85),
+     deaths = c(4, 2, 10, 25, 60, 90),
+     labels = c("<1", "1-19", "20-39", "40-59", "60-79", "80+"),
+     population = 50000)
+```
+
+The 90 deaths over 80 contribute nothing, and the four infant deaths
+contribute as many years as the sixty deaths at 60-79. The answer depends on the limit, so the
+limit must always be reported.
+
+## What is left out
+
+The gamma interval of Fay and Feuer for a directly standardized rate, and the
+exact conditional interval for a rate ratio, behave better than the intervals
+here when counts are small. Neither can be computed by hand, so neither is in
+the package; the derivations say where they would be the better choice.
+
+## References
+
+Breslow, N. E. and Day, N. E. (1987). *Statistical Methods in Cancer Research,
+Volume II: The Design and Analysis of Cohort Studies*. IARC Scientific
+Publications No. 82. Lyon: IARC.
+
+Doll, R. and Hill, A. B. (1966). Mortality of British doctors in relation to
+smoking: observations on coronary thrombosis. *National Cancer Institute
+Monograph*, 19, 205--268.

@@ -7,3 +7,5 @@
 ^CITATION\.cff$
 ^\.Rcheck$
 ^.*\.tar\.gz$
+^doc$
+^Meta$

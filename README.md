@@ -98,6 +98,24 @@ mh_odds_ratio(s)
 homogeneity(s)
 ```
 
+### Rates and standardization
+
+When follow-up time varies, the denominator is person-time. `epi_persontime()`
+holds cases and person-time for an exposed and an unexposed group, and the rate
+functions show where each number comes from, with rates reported per a
+readable multiple of person-time.
+
+```r
+pt <- epi_persontime(41, 28010, 15, 19017)
+incidence_rate(pt)       # exact Poisson interval
+rate_ratio(pt)
+```
+
+Stratified person-time is pooled with `mh_rate_ratio()`, or adjusted by
+standardization: `direct_standardize()` (with the comparative mortality figure
+when two populations are given) and `smr()` for indirect standardization.
+You supply the standard population; none is built in.
+
 ### Checking a hand calculation
 
 `check_work()` compares your value against the final answer, and when it does
@@ -124,7 +142,7 @@ options(epibyhand.verbose = 2)   # full worked solution (default)
 options(epibyhand.digits = 3)
 ```
 
-Both can be overridden for a single call: `print(d, verbose = 1, digits = 2)`.
+`verbose` and `digits` can be overridden for a single call: `print(d, verbose = 1, digits = 2)`.
 
 `steps_table()` returns the derivation as a data frame, for building answer
 keys or rendering the working in a format this package does not provide.
@@ -161,7 +179,8 @@ leaves the choice to you.
 | Function | Purpose |
 |---|---|
 | `epi2x2()` | Build a 2 x 2 table from counts or a matrix |
-| `epi_strata()` | Build stratified tables from counts, a list, or an array |
+| `epi_persontime()` | Build a table of cases and person-time |
+| `epi_strata()` | Build stratified tables of counts or of person-time |
 | `collapse_strata()` | Add strata cell by cell to recover the crude table |
 | `risk_ratio()` | Risk ratio, log-scale interval |
 | `odds_ratio()` | Odds ratio, Woolf interval |
@@ -171,6 +190,13 @@ leaves the choice to you.
 | `mh_risk_ratio()` | Mantel-Haenszel RR, Greenland-Robins interval |
 | `homogeneity()` | Breslow-Day test, Tarone corrected |
 | `predictive_value()` | PPV or NPV, with Bayes' theorem and an optional target prevalence |
+| `incidence_rate()` | Cases per person-time, exact Poisson interval |
+| `rate_ratio()` | Incidence rate ratio, log-scale interval |
+| `rate_difference()` | Incidence rate difference, Wald interval |
+| `mh_rate_ratio()` | Mantel-Haenszel rate ratio, Greenland-Robins interval |
+| `direct_standardize()` | Directly standardized rate; comparative mortality figure for two populations |
+| `smr()` | Standardized mortality ratio by indirect standardization, exact interval |
+| `ypll()` | Years of potential life lost, with the YPLL rate |
 | `to_latex()`, `to_markdown()` | The derivation as typeset mathematics, for documents and problem sets |
 | `check_work()` | Locate where a hand calculation diverged |
 | `steps_table()` | Return a derivation as a data frame |

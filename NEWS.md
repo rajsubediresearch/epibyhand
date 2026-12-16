@@ -1,4 +1,4 @@
-# epibyhand (development version)
+# epibyhand 0.4.0
 
 ## New features
 
@@ -50,6 +50,10 @@
 
 * Strata passed to `epi_strata()` as named arguments take their names as
   labels, e.g. `epi_strata(Men = c(10, 20, 5, 40), Women = c(30, 15, 20, 25))`.
+
+* A second vignette, "Rates, person-time and standardization", works one
+  cohort through the crude rate ratio, the Mantel-Haenszel rate ratio, direct
+  and indirect standardization, and years of potential life lost.
 
 ## Bug fixes
 
