@@ -93,6 +93,41 @@ latex_formulas <- c(
   "P(chi-squared with K - 1 df > X2)" =
     "P\\left(\\chi^2_{K-1} > X^2\\right)",
 
+  # ---- incidence rate ------------------------------------------------------
+  "cases / PT * per" = "\\frac{\\text{cases}}{PT} \\times \\text{per}",
+  "chi2(alpha/2, df = 2*cases) / 2" =
+    "\\frac{\\chi^2_{\\alpha/2,\\; 2 \\cdot \\text{cases}}}{2}",
+  "chi2(1 - alpha/2, df = 2*cases + 2) / 2" =
+    "\\frac{\\chi^2_{1 - \\alpha/2,\\; 2 \\cdot \\text{cases} + 2}}{2}",
+  "cases_L / PT * per" = "\\frac{\\text{cases}_L}{PT} \\times \\text{per}",
+  "cases_U / PT * per" = "\\frac{\\text{cases}_U}{PT} \\times \\text{per}",
+
+  # ---- rate ratio and rate difference -------------------------------------
+  "a / PT1 * per" = "\\frac{a}{PT_1} \\times \\text{per}",
+  "c / PT0 * per" = "\\frac{c}{PT_0} \\times \\text{per}",
+  "IR1 / IR0"     = "\\frac{IR_1}{IR_0}",
+  "IR1 - IR0"     = "IR_1 - IR_0",
+  "sqrt(1/a + 1/c)" = "\\sqrt{\\frac{1}{a} + \\frac{1}{c}}",
+  "exp(log(IRR) - z * SE)" = "\\exp\\left(\\log IRR - z \\cdot SE\\right)",
+  "exp(log(IRR) + z * SE)" = "\\exp\\left(\\log IRR + z \\cdot SE\\right)",
+  "sqrt(a/PT1^2 + c/PT0^2) * per" =
+    "\\sqrt{\\frac{a}{PT_1^2} + \\frac{c}{PT_0^2}} \\times \\text{per}",
+  "IRD - z * SE" = "IRD - z \\cdot SE",
+  "IRD + z * SE" = "IRD + z \\cdot SE",
+
+  # ---- Mantel-Haenszel rate ratio -----------------------------------------
+  "(a_i/PT1_i) / (c_i/PT0_i)" = "\\frac{a_i / PT_{1i}}{c_i / PT_{0i}}",
+  "R_i = a_i*PT0_i/T_i     S_i = c_i*PT1_i/T_i" =
+    "R_i = \\frac{a_i PT_{0i}}{T_i} \\qquad S_i = \\frac{c_i PT_{1i}}{T_i}",
+  "V_i = (a_i + c_i)*PT1_i*PT0_i/T_i^2" =
+    "V_i = \\frac{(a_i + c_i) PT_{1i} PT_{0i}}{T_i^2}",
+  "sqrt( sum(V_i) / (sum(R_i)*sum(S_i)) )" =
+    "\\sqrt{\\frac{\\sum_i V_i}{\\sum_i R_i \\cdot \\sum_i S_i}}",
+  "exp(log(IRR_MH) - z * SE)" = "\\exp\\left(\\log IRR_{MH} - z \\cdot SE\\right)",
+  "exp(log(IRR_MH) + z * SE)" = "\\exp\\left(\\log IRR_{MH} + z \\cdot SE\\right)",
+  "(A/PT1) / (C/PT0)  on the collapsed table" =
+    "\\frac{A / PT_1}{C / PT_0} \\quad \\text{on the collapsed table}",
+
   # ---- screening -----------------------------------------------------------
   "TP / (TP + FN)" = "\\frac{TP}{TP + FN}",
   "TN / (FP + TN)" = "\\frac{TN}{FP + TN}",
@@ -119,5 +154,9 @@ latex_symbols <- c(
   A_i = "A_i", X2_i = "X^2_i", X2 = "X^2",
   lower = "\\text{lower}", upper = "\\text{upper}", CI = "\\text{CI}",
   Sens = "\\text{Sens}", Spec = "\\text{Spec}", Prev = "\\text{Prev}",
-  PPV = "\\text{PPV}", NPV = "\\text{NPV}"
+  PPV = "\\text{PPV}", NPV = "\\text{NPV}",
+  IR1 = "IR_1", IR0 = "IR_0",
+  IRR_MH = "IRR_{MH}", IRR_crude = "IRR_{\\text{crude}}",
+  cases_L = "\\text{cases}_L", cases_U = "\\text{cases}_U",
+  chi2 = "\\chi^2"
 )

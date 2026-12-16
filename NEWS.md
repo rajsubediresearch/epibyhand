@@ -13,6 +13,21 @@
   `collapse_strata()` collapses person-time strata into a crude
   `epi_persontime`.
 
+* `incidence_rate()` gives cases per person-time with the exact (Garwood)
+  Poisson interval, worked through the chi-squared percentiles a student
+  would look up in a table.
+
+* `rate_ratio()` and `rate_difference()` compare the rates in an
+  `epi_persontime`, with log-scale and Wald intervals.
+
+* `mh_rate_ratio()` pools person-time strata with the Mantel-Haenszel
+  estimator and the Greenland-Robins variance, showing each stratum's
+  contribution and the crude rate ratio beside the adjusted one.
+
+* Rates are shown per `per` units of person-time ("14.64 per 10,000
+  person-years") so that small rates stay readable. By default `per` is the
+  smallest power of ten that makes the rates at least 1.
+
 * Strata passed to `epi_strata()` as named arguments take their names as
   labels, e.g. `epi_strata(Men = c(10, 20, 5, 40), Women = c(30, 15, 20, 25))`.
 

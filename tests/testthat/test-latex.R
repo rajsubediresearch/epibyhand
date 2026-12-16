@@ -6,7 +6,15 @@ all_derivations <- function() {
   z <- epi2x2(10, 0, 5, 20)
   s <- epi_strata(c(15, 270, 12, 327), c(80, 167, 53, 147), c(44, 6, 165, 28))
   scr <- epi2x2(90, 180, 10, 1720)
+  pt <- epi_persontime(41, 28010, 15, 19017)
+  pt0 <- epi_persontime(0, 1000, 4, 1200)
+  spt <- epi_strata(epi_persontime(14, 9200, 6, 8100),
+                    epi_persontime(27, 18810, 9, 10917))
   list(
+    incidence_rate(41, 28010), incidence_rate(0, 500),
+    incidence_rate(pt, group = "total"),
+    rate_ratio(pt), rate_difference(pt), rate_ratio(pt0), rate_difference(pt0),
+    mh_rate_ratio(spt),
     risk_ratio(t), odds_ratio(t), risk_difference(t),
     risk_ratio(z), odds_ratio(z), risk_difference(z),
     attributable_fraction(t), attributable_fraction(t, among = "population"),
