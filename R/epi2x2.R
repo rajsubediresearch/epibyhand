@@ -31,6 +31,7 @@ epi2x2 <- function(a, b = NULL, c = NULL, d = NULL,
                    outcome = c("Case", "Non-case")) {
 
   if (inherits(a, "epi2x2")) return(a)
+  reject_persontime(a)
 
   if (is.matrix(a) || is.table(a)) {
     m <- as.matrix(a)

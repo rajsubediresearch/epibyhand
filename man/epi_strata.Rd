@@ -2,7 +2,7 @@
 % Please edit documentation in R/strata.R
 \name{epi_strata}
 \alias{epi_strata}
-\title{Build a set of stratified 2 x 2 tables}
+\title{Build a set of stratified tables}
 \usage{
 epi_strata(
   ...,
@@ -12,8 +12,9 @@ epi_strata(
 )
 }
 \arguments{
-\item{...}{Strata: \code{epi2x2} objects, length-4 numeric vectors of counts, or
-a single list or 2 x 2 x K array containing them.}
+\item{...}{Strata: \code{epi2x2} objects, length-4 numeric vectors of counts,
+\code{epi_persontime} objects, or a single list or 2 x 2 x K array containing
+them.}
 
 \item{labels}{Optional character vector of stratum names.}
 
@@ -22,13 +23,26 @@ a single list or 2 x 2 x K array containing them.}
 \item{outcome}{Length-2 character vector labelling the columns.}
 }
 \value{
-An object of class \code{epi_strata}.
+An object of class \code{epi_strata}. Its \code{kind} element is \code{"count"}
+or \code{"persontime"}.
 }
 \description{
 Accepts a list of \code{\link[=epi2x2]{epi2x2()}} objects, a list of four-element count vectors,
 or a 2 x 2 x K array. Stratum labels are taken from the names of the list,
 the third dimnames of the array, or generated as \code{"Stratum 1"}, and so on.
 }
+\details{
+Strata of person-time data are built from \code{\link[=epi_persontime]{epi_persontime()}} objects,
+supplied directly or as a list. They must be built explicitly: four bare
+numbers are always read as a 2 x 2 table of counts, because guessing from
+the numbers could silently turn person-time into a table of people. All
+strata must be the same kind; counts and person-time cannot be mixed.
+}
 \examples{
 epi_strata(c(10, 20, 5, 40), c(30, 15, 20, 25), labels = c("Men", "Women"))
+
+epi_strata(
+  "Under 60" = epi_persontime(14, 9200, 6, 8100),
+  "60 and over" = epi_persontime(27, 18810, 9, 10917)
+)
 }

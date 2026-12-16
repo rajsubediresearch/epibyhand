@@ -1,3 +1,25 @@
+# epibyhand (development version)
+
+## New features
+
+* `epi_persontime()` holds cases and person-time at risk for an exposed and an
+  unexposed group: the input for rate-based methods, the counterpart of
+  `epi2x2()` for studies in which follow-up time varied. It prints with totals
+  and the rate in each row.
+
+* `epi_strata()` accepts strata of person-time built with `epi_persontime()`,
+  and records which kind of data it holds. Counts and person-time cannot be
+  mixed, and four bare numbers are always read as a 2 x 2 table of counts.
+  `collapse_strata()` collapses person-time strata into a crude
+  `epi_persontime`.
+
+* Strata passed to `epi_strata()` as named arguments take their names as
+  labels, e.g. `epi_strata(Men = c(10, 20, 5, 40), Women = c(30, 15, 20, 25))`.
+
+* Risk- and odds-based functions, and the Mantel-Haenszel functions for
+  counts, now stop with a message naming the rate functions when given
+  person-time data, instead of failing with an unrelated error.
+
 # epibyhand 0.3.0
 
 ## New features

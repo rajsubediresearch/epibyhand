@@ -48,7 +48,7 @@ stratum_frame <- function(x) {
 #' mh_odds_ratio(s)
 #' @export
 mh_odds_ratio <- function(x, ..., conf_level = 0.95) {
-  x <- epi_strata(x, ...)
+  x <- reject_persontime(epi_strata(x, ...))
   digits <- getOption("epibyhand.digits", 4L)
   z <- zcrit(conf_level)
 
@@ -193,7 +193,7 @@ mh_odds_ratio <- function(x, ..., conf_level = 0.95) {
 #' mh_risk_ratio(epi_strata(c(10, 20, 5, 40), c(30, 15, 20, 25)))
 #' @export
 mh_risk_ratio <- function(x, ..., conf_level = 0.95) {
-  x <- epi_strata(x, ...)
+  x <- reject_persontime(epi_strata(x, ...))
   digits <- getOption("epibyhand.digits", 4L)
   z <- zcrit(conf_level)
 
@@ -326,7 +326,7 @@ mh_risk_ratio <- function(x, ..., conf_level = 0.95) {
 #' homogeneity(epi_strata(c(10, 20, 5, 40), c(30, 15, 20, 25)))
 #' @export
 homogeneity <- function(x, ..., tarone = TRUE) {
-  x <- epi_strata(x, ...)
+  x <- reject_persontime(epi_strata(x, ...))
   digits <- getOption("epibyhand.digits", 4L)
 
   df <- stratum_frame(x)

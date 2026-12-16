@@ -2,7 +2,7 @@
 % Please edit documentation in R/strata.R
 \name{collapse_strata}
 \alias{collapse_strata}
-\title{Collapse strata into a single 2 x 2 table}
+\title{Collapse strata into a single table}
 \usage{
 collapse_strata(x)
 }
@@ -10,13 +10,14 @@ collapse_strata(x)
 \item{x}{An \code{epi_strata}.}
 }
 \value{
-An \code{epi2x2}.
+An \code{epi2x2}, or an \code{epi_persontime} for person-time strata.
 }
 \description{
 Adds the strata cell by cell, discarding the stratifying variable. The
 result is the \emph{crude} table -- the one you would have had if you had never
 stratified. Comparing a crude estimate with its adjusted counterpart is
-how confounding is made visible.
+how confounding is made visible. Person-time strata collapse the same way:
+cases are added, and person-time is added.
 }
 \examples{
 collapse_strata(epi_strata(c(10, 20, 5, 40), c(30, 15, 20, 25)))

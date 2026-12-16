@@ -172,13 +172,27 @@ twobytwo_frame <- function(t) {
   df
 }
 
+#' A person-time table for rendering: rates as significant figures
+#'
+#' format_grid() rounds numbers to fixed decimals, which would show a rate
+#' of 0.00079 as 0.0008, so the rate column is formatted here first.
+#' @keywords internal
+#' @noRd
+persontime_display <- function(t) {
+  df <- persontime_frame(t)
+  df$Rate <- fmt_rate(df$Rate)
+  df
+}
+
 #' Data tables carried by a derivation, as named data frames
 #' @keywords internal
 #' @noRd
 data_frames <- function(data) {
   if (inherits(data, "epi2x2")) return(list(twobytwo_frame(data)))
+  if (inherits(data, "epi_persontime")) return(list(persontime_display(data)))
   if (inherits(data, "epi_strata")) {
-    out <- lapply(data$tables, twobytwo_frame)
+    frame <- if (identical(data$kind, "persontime")) persontime_display else twobytwo_frame
+    out <- lapply(data$tables, frame)
     names(out) <- data$labels
     return(out)
   }
