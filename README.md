@@ -13,6 +13,11 @@ intermediate quantity, the formula in symbols, and the formula with the
 observed numbers substituted in. It is written for teaching, for checking hand
 calculations, and for generating worked solutions in course materials.
 
+**Try it without installing anything:** the
+[epibyhand web app](https://rajsubediresearch.github.io/epibyhand-app/) runs the
+package in your browser. Enter your numbers, choose a measure, and see the full
+working, typeset.
+
 ## Scope
 
 **epibyhand covers methods a student can compute by hand on paper.**
